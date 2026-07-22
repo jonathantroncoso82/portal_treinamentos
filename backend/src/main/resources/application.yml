@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: capacitacoes-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/capacitacoes_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+jwt:
+  secret: navaflow-capacitacoes-secret-key-change-in-production-environment-2024
+  expiration: 86400000
+  refresh-expiration: 604800000
+
+logging:
+  level:
+    root: INFO
+    com.navaflow: DEBUG
